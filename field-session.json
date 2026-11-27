@@ -1,0 +1,346 @@
+{
+  "inventory": {
+    "platforms": {
+      "p": [
+        "s1",
+        "s2"
+      ],
+      "q": [
+        "s3"
+      ]
+    },
+    "limits_hz": {
+      "10-20": 3,
+      "20-60": 2
+    },
+    "zero_timeout_ms": 90,
+    "clocks": {
+      "s1": [
+        -1,
+        1
+      ],
+      "s2": [
+        -2,
+        2
+      ],
+      "s3": [
+        0,
+        0
+      ]
+    }
+  },
+  "events": [
+    [
+      0,
+      "desk",
+      "measure",
+      {
+        "id": "m1",
+        "instrument": "s1",
+        "sample": "a",
+        "window": [
+          10,
+          64
+        ],
+        "need_ms": 30,
+        "split": true
+      }
+    ],
+    [
+      1,
+      "desk",
+      "move_request",
+      {
+        "id": "swap1",
+        "platform": "p",
+        "instrument": "s2",
+        "window": [
+          31,
+          42
+        ],
+        "sample": "b"
+      }
+    ],
+    [
+      2,
+      "s1",
+      "zero",
+      {
+        "id": "z1",
+        "sample": "a",
+        "at": 3,
+        "slit": "narrow"
+      }
+    ],
+    [
+      3,
+      "s3",
+      "zero",
+      {
+        "id": "z3",
+        "sample": "c",
+        "at": 3,
+        "slit": "wide"
+      }
+    ],
+    [
+      7,
+      "vib",
+      "quiet",
+      {
+        "platform": "p",
+        "obs": [
+          8,
+          31
+        ],
+        "bands": {
+          "10-20": [
+            0,
+            1
+          ],
+          "20-60": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      10,
+      "s1",
+      "start",
+      {
+        "id": "seg1",
+        "measure": "m1",
+        "local": 11,
+        "zero": "z1",
+        "sample": "a"
+      }
+    ],
+    [
+      20,
+      "s1",
+      "disconnect",
+      {}
+    ],
+    [
+      31,
+      "s2",
+      "motor",
+      {
+        "id": "swap1",
+        "state": "moving",
+        "measured": [
+          31,
+          32
+        ]
+      }
+    ],
+    [
+      34,
+      "s1",
+      "integration",
+      {
+        "id": "seg1",
+        "measure": "m1",
+        "local": [
+          11,
+          35
+        ],
+        "zero": "z1",
+        "sample": "a",
+        "values": [
+          16,
+          20,
+          19
+        ]
+      }
+    ],
+    [
+      37,
+      "s2",
+      "motor",
+      {
+        "id": "swap1",
+        "state": "stopped",
+        "measured": [
+          36,
+          39
+        ]
+      }
+    ],
+    [
+      41,
+      "vib",
+      "quiet",
+      {
+        "platform": "p",
+        "obs": [
+          39,
+          46
+        ],
+        "bands": {
+          "10-20": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      43,
+      "desk",
+      "measure",
+      {
+        "id": "m2",
+        "instrument": "s3",
+        "sample": "c",
+        "window": [
+          45,
+          65
+        ],
+        "need_ms": 8,
+        "split": false
+      }
+    ],
+    [
+      44,
+      "desk",
+      "revise_measure",
+      {
+        "id": "m1",
+        "need_ms": 26,
+        "window": [
+          10,
+          64
+        ]
+      }
+    ],
+    [
+      45,
+      "vib2",
+      "quiet",
+      {
+        "platform": "q",
+        "obs": [
+          45,
+          64
+        ],
+        "bands": {
+          "10-20": [
+            0,
+            1
+          ],
+          "20-60": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      48,
+      "vib",
+      "quiet",
+      {
+        "platform": "p",
+        "obs": [
+          46,
+          62
+        ],
+        "bands": {
+          "10-20": [
+            0,
+            1
+          ],
+          "20-60": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      52,
+      "s1",
+      "integration",
+      {
+        "id": "seg2",
+        "measure": "m1",
+        "local": [
+          46,
+          56
+        ],
+        "zero": "z1",
+        "sample": "a",
+        "values": [
+          18,
+          21,
+          18
+        ]
+      }
+    ],
+    [
+      56,
+      "lab",
+      "claim",
+      {
+        "id": "m1",
+        "consumer": "calibration"
+      }
+    ],
+    [
+      57,
+      "s3",
+      "integration",
+      {
+        "id": "seg-q",
+        "measure": "m2",
+        "local": [
+          49,
+          57
+        ],
+        "zero": "z3",
+        "sample": "c",
+        "values": [
+          43,
+          41,
+          40
+        ]
+      }
+    ],
+    [
+      60,
+      "vib",
+      "correction",
+      {
+        "platform": "p",
+        "obs": [
+          24,
+          29
+        ],
+        "bands": {
+          "20-60": [
+            3,
+            4
+          ]
+        },
+        "reason": "补回缓冲"
+      }
+    ],
+    [
+      64,
+      "desk",
+      "inspect",
+      {
+        "measures": [
+          "m1",
+          "m2"
+        ],
+        "moves": [
+          "swap1"
+        ]
+      }
+    ]
+  ]
+}
